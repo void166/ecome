@@ -4,6 +4,7 @@ import {
   suggestedSize,
 } from '../store.js';
 import { productCard } from './shop.js';
+import { SHOW_HUMAN } from '../features.js';
 
 // Size state for the product on screen; survives re-renders after stock refreshes.
 let currentId = '';
@@ -37,7 +38,7 @@ function addButtonState(product, size) {
   if (bagged && sameSize) return { label: 'In your bag — view', action: 'open-bag', disabled: false };
   if (bagged) return { label: `Update size · ${size}`, action: 'add', disabled: false };
   if (soldOut) return { label: 'Sold out', action: '', disabled: true };
-  if (!sellable) return { label: 'Add to fit for try-on', action: 'add', disabled: false };
+  if (!sellable) return { label: SHOW_HUMAN ? 'Add to fit for try-on' : 'Add to fit', action: 'add', disabled: false };
   if (!size) return { label: 'Select a size', action: 'need-size', disabled: false };
   return { label: `Add to bag · ${size}`, action: 'add', disabled: false };
 }
@@ -81,7 +82,7 @@ export function renderProduct(root, product) {
           ${images.map((src, index) => `<img src="${escapeHtml(src)}" alt="${escapeHtml(product.name)}${images.length > 1 ? ` — photo ${index + 1}` : ''}" ${index ? 'loading="lazy"' : ''} />`).join('')}
         </div>
         <span class="gallery-code">${escapeHtml(product.id)} / Drop ${escapeHtml(DROP.code)}</span>
-        <button class="gallery-tryon" type="button" data-action="try-on">Try on <span>◎</span></button>
+        ${SHOW_HUMAN ? '<button class="gallery-tryon" type="button" data-action="try-on">Try on <span>◎</span></button>' : ''}
         ${images.length > 1 ? `<span class="gallery-dots">${images.map((_, index) => `<i class="${index ? '' : 'is-active'}"></i>`).join('')}</span>` : ''}
       </div>
 

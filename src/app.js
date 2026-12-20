@@ -6,6 +6,7 @@ import { currentRoute, navigate, startRouter } from './router.js';
 import * as store from './store.js';
 import { renderProduct, selectSize, selectedSizeFor } from './views/product.js';
 import { renderShop } from './views/shop.js';
+import { SHOW_HUMAN } from './features.js';
 
 // Light entry: shop pages, bag and checkout. The three.js showroom (scene.js)
 // is only downloaded for the 3D home and the try-on.
@@ -18,6 +19,7 @@ const loader = document.querySelector('#loader');
 const fitPanel = document.querySelector('#fit-panel');
 const fitItemsElement = document.querySelector('#fit-items');
 const openTryonButton = document.querySelector('#open-tryon');
+openTryonButton.hidden = !SHOW_HUMAN;
 
 // --- 3D scene (lazy) ------------------------------------------------------------
 
@@ -127,7 +129,7 @@ function renderBag() {
               Size ${escapeHtml(size)}${stock === 0 ? ' — sold out' : ''}
             </option>`).join('')}
         </select>`
-      : '<em class="fit-item-flag">Showroom only · try-on</em>';
+      : `<em class="fit-item-flag">${SHOW_HUMAN ? 'Showroom only · try-on' : 'Showroom only'}</em>`;
     return `
     <article class="fit-item" style="--item-accent:${escapeHtml(product.accent)}">
       <span class="fit-item-index">${String(index + 1).padStart(2, '0')}</span>

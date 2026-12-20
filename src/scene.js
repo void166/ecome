@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { SHOW_HUMAN } from './features.js';
 import { LOOKS } from './catalog.js';
 import {
   addCustomProduct, customProducts, escapeHtml, fit, markBodyProfileUsed, productById, products,
@@ -1552,7 +1553,7 @@ function buildAvatar() {
   rim.position.set(-2.4, 3.8, -1.9);
   avatarGroup.add(rim);
   scene.add(avatarGroup);
-  loadRealisticHuman();
+  if (SHOW_HUMAN) loadRealisticHuman();
 }
 
 const garmentMeshes = [];
@@ -1953,7 +1954,7 @@ function lookItems(zone) {
 function placeHero() {
   if (!avatarGroup || avatarMode) return;
   // The side of the room is only in frame on landscape screens; phones get the look card.
-  avatarGroup.visible = roomEntered && window.innerWidth / window.innerHeight > 1.05;
+  avatarGroup.visible = SHOW_HUMAN && roomEntered && window.innerWidth / window.innerHeight > 1.05;
   avatarGroup.position.copy(HERO_POSITION);
   setAvatarLights(0.12);
   heroScale = HERO_SCALE;
@@ -1976,7 +1977,7 @@ function avatarZoomForViewport() {
 }
 
 function openTryon() {
-  if (!fit.length) return;
+  if (!SHOW_HUMAN || !fit.length) return;
   api.closeOverlays();
   closeAdmin();
   activate();
